@@ -6,7 +6,7 @@
 
 /* ================= BASE THEME ================= */
 @layer base {
-  :root {
+  :root, .dark {
     --background: 230 25% 5%;
     --foreground: 220 20% 96%;
 
@@ -37,6 +37,42 @@
     --popover-foreground: 220 20% 96%;
   }
 
+  .light {
+    --background: 220 25% 98%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --primary: 262 83% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 224 71% 10%;
+
+    --accent: 190 90% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 215 25% 30%;
+
+    --border: 220 15% 85%;
+    --input: 220 15% 90%;
+    --ring: 262 83% 52%;
+    --radius: 0.875rem;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   * {
     @apply border-border;
     scroll-behavior: smooth;
@@ -46,6 +82,9 @@
     @apply bg-background text-foreground antialiased;
     font-family: "Inter", sans-serif;
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -80,27 +119,71 @@
     -webkit-backdrop-filter: blur(20px);
   }
 
+  .light .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(215, 222, 240, 0.8);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.7);
+  }
+
   .glass-card-hover {
-    @apply glass-card transition-all duration-300;
+    @apply glass-card;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                background 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
+    box-shadow: 
+      0 12px 32px -8px rgba(0, 0, 0, 0.45),
+      0 4px 12px -2px rgba(0, 0, 0, 0.25),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .light .glass-card-hover {
+    box-shadow: 
+      0 14px 36px -10px rgba(0, 0, 0, 0.09),
+      0 6px 16px -4px rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(215, 222, 240, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
   }
 
   .glass-card-hover:hover {
-    border-color: hsl(262 83% 68% / 0.4);
-    background: rgba(15, 13, 28, 0.8);
-    box-shadow: 0 8px 40px hsl(262 83% 68% / 0.15), 0 0 0 1px hsl(262 83% 68% / 0.1);
-    transform: translateY(-3px);
+    border-color: hsl(262 83% 68% / 0.5);
+    background: rgba(15, 13, 28, 0.88);
+    box-shadow: 
+      0 24px 50px -12px rgba(0, 0, 0, 0.65),
+      0 12px 28px -6px rgba(124, 58, 237, 0.3),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-8px) scale(1.015);
+  }
+
+  .light .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: hsl(262 83% 58% / 0.5);
+    box-shadow: 
+      0 24px 50px -12px rgba(0, 0, 0, 0.12),
+      0 12px 28px -6px hsl(262 83% 58% / 0.25),
+      inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    transform: translateY(-8px) scale(1.015);
   }
 
   .gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, hsl(262 83% 75%), hsl(186 85% 60%), hsl(262 83% 75%));
     background-size: 200% auto;
-    animation: gradientShift 4s linear infinite;
+    animation: gradientShift 6s ease-in-out infinite;
+  }
+
+  .light .gradient-text {
+    background-image: linear-gradient(135deg, hsl(262 83% 50%), hsl(190 90% 38%), hsl(262 83% 50%));
   }
 
   .gradient-text-static {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, hsl(262 83% 75%), hsl(186 85% 60%));
+  }
+
+  .light .gradient-text-static {
+    background-image: linear-gradient(135deg, hsl(262 83% 50%), hsl(190 90% 38%));
   }
 
   .glow-border {
@@ -110,8 +193,13 @@
                 linear-gradient(135deg, hsl(262 83% 68%), hsl(186 85% 55%)) border-box;
   }
 
+  .light .glow-border {
+    background: linear-gradient(hsl(0 0% 100%), hsl(0 0% 100%)) padding-box,
+                linear-gradient(135deg, hsl(262 83% 58%), hsl(186 85% 45%)) border-box;
+  }
+
   .hover-glow {
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .hover-glow:hover {
@@ -123,13 +211,13 @@
     color: white;
     font-weight: 600;
     letter-spacing: 0.02em;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 4px 20px hsl(262 83% 68% / 0.4);
   }
 
   .btn-primary:hover {
     box-shadow: 0 6px 30px hsl(262 83% 68% / 0.6);
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.01);
   }
 
   .section-title {
@@ -144,9 +232,19 @@
     color: hsl(262 83% 80%);
   }
 
+  .light .tag-chip {
+    color: hsl(262 83% 40%);
+    background: linear-gradient(135deg, hsl(262 83% 58% / 0.12), hsl(186 85% 45% / 0.12));
+    border-color: hsl(262 83% 58% / 0.3);
+  }
+
   .skill-bar-track {
     @apply h-2 rounded-full overflow-hidden;
     background: hsl(230 20% 16%);
+  }
+
+  .light .skill-bar-track {
+    background: hsl(220 20% 88%);
   }
 
   .skill-bar-fill {
@@ -181,8 +279,41 @@
   }
 
   .bg-grid {
-    background-image: radial-gradient(circle at 1px 1px, hsl(262 83% 68% / 0.08) 1px, transparent 0);
     background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, hsl(262 83% 68% / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(262 83% 68% / 0.08) 1px, transparent 1px);
+  }
+
+  .light .bg-grid {
+    background-image: 
+      linear-gradient(to right, hsl(262 83% 58% / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(262 83% 58% / 0.08) 1px, transparent 1px);
+  }
+
+  .bg-grid-boxes {
+    background-size: 50px 50px;
+    background-image: 
+      linear-gradient(to right, hsl(262 83% 68% / 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(262 83% 68% / 0.09) 1px, transparent 1px);
+  }
+
+  .light .bg-grid-boxes {
+    background-image: 
+      linear-gradient(to right, hsl(262 83% 58% / 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(262 83% 58% / 0.1) 1px, transparent 1px);
+  }
+
+  .bg-grid-sm {
+    background-size: 25px 25px;
+    background-image: 
+      linear-gradient(to right, hsl(262 83% 68% / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(262 83% 68% / 0.06) 1px, transparent 1px);
+  }
+
+  .bg-grid-mask {
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
   }
 
   .bg-gradient-radial {
